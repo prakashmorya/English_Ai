@@ -1,3 +1,4 @@
+import "react-native-gesture-handler";
 import "./global.css";
 import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
@@ -9,6 +10,7 @@ import { useProgressStore } from "./src/stores/progressStore";
 import { useChatStore } from "./src/stores/chatStore";
 import { AppNavigator } from "./src/navigation/AppNavigator";
 import { LoadingSpinner } from "./src/components/ui/LoadingSpinner";
+import { ErrorBoundary } from "./src/components/ErrorBoundary";
 
 export default function App() {
   const { loadUser, isLoading: authLoading } = useAuthStore();
@@ -18,10 +20,14 @@ export default function App() {
 
   useEffect(() => {
     const init = async () => {
-      await loadSettings();
-      await loadUser();
-      await loadProgress();
-      await loadConversations();
+      try {
+        await loadSettings();
+        await loadUser();
+        await loadProgress();
+        await loadConversations();
+      } catch (err) {
+        console.error("App init error:", err);
+      }
     };
     init();
   }, []);
@@ -35,14 +41,16 @@ export default function App() {
   }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <StatusBar
-          style={settings.darkMode ? "light" : "dark"}
-          backgroundColor={settings.darkMode ? "#020617" : "#ffffff"}
-        />
-        <AppNavigator />
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <ErrorBoundary>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <StatusBar
+            style={settings?.darkMode ? "light" : "dark"}
+            backgroundColor={settings?.darkMode ? "#020617" : "#ffffff"}
+          />
+          <AppNavigator />
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </ErrorBoundary>
   );
 }

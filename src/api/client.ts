@@ -1,7 +1,3 @@
-import Constants from "expo-constants";
-
-const ENV = Constants.expoConfig?.extra || {};
-
 function getEnv(key: string, defaultValue = ""): string {
   return (process.env as Record<string, string>)[key] || defaultValue;
 }

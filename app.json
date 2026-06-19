@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "AI English Speaking Coach",
+    "slug": "ai-english-speaking-coach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#22c55e"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aienglishcoach.app",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "This app uses speech recognition to help you practice English pronunciation.",
+        "NSMicrophoneUsageDescription": "This app needs microphone access to listen to your English speaking practice.",
+        "NSPhotoLibraryUsageDescription": "This app needs photo library access to save your progress reports."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#22c55e"
+      },
+      "package": "com.aienglishcoach.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-av",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "14d2d51c-148f-46f3-bd4c-65e14debe98c"
+      }
+    },
+    "owner": "jaimorya"
+  }
+}
